@@ -24,14 +24,14 @@ services:
     # Note: Printer discovery won't work - add printers manually by IP.
     ports:
       - "${BAMBUDDY_WEB_PORT}:${PORT}"
-    #  - "3000:3000"                  # Virtual printer bind/detect
-    #  - "3002:3002"                  # Virtual printer bind/detect
-    #  - "8883:8883"                  # Virtual printer MQTT
-    #  - "990:990"                    # Virtual printer FTP control
-    #  - "6000:6000"                  # Virtual printer file transfer tunnel
-    #  - "322:322"                    # Virtual printer RTSP camera (X1/H2/P2)
-    #  - "2024-2026:2024-2026"        # Virtual printer proprietary ports (A1/P1S)
-    #  - "50000-50100:50000-50100"    # Virtual printer FTP passive data
+      # Virtual printer (P2S, non-proxy mode). 6000 (proxy only) is taken on the host,
+      # 2024-2026 are A1/P1S only. FTP passive: 10 ports per VP (VP 1 → 50000-50009).
+      - "3000:3000" # Virtual printer bind/detect
+      - "3002:3002" # Virtual printer bind/detect
+      - "8883:8883" # Virtual printer MQTT
+      - "990:990" # Virtual printer FTP control
+      - "322:322" # Virtual printer RTSP camera (X1/H2/P2)
+      - "50000-50009:50000-50009" # Virtual printer FTP passive data
     volumes:
       - ${BAMBUDDY_DATA_HOST_PATH}:${BAMBUDDY_DATA_CONTAINER_PATH}
       - ${BAMBUDDY_LOGS_HOST_PATH}:${BAMBUDDY_LOGS_CONTAINER_PATH}
@@ -47,7 +47,9 @@ services:
       # Virtual printer: Set to the Docker host's IP when using bridge mode (ports:).
       # Required for FTP passive mode to work behind NAT.
       # Example: VIRTUAL_PRINTER_PASV_ADDRESS=192.168.1.100
-      #- VIRTUAL_PRINTER_PASV_ADDRESS=
+      - VIRTUAL_PRINTER_PASV_ADDRESS=${BAMBUDDY_HOST_IP:-192.168.0.129}
+      # Address the slicer uploads to; without it uploads stall at ~10% in bridge mode.
+      - VIRTUAL_PRINTER_ADVERTISE_ADDRESS=${BAMBUDDY_HOST_IP:-192.168.0.129}
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:${PORT:-8000}/ || exit 1"]
       interval: 30s
