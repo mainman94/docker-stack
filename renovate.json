@@ -1,5 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "internalChecksFilter": "none",
   "minimumReleaseAge": "3 days",
   "extends": [
     "config:recommended",
@@ -42,6 +43,13 @@
         "linuxserver/bazarr"
       ],
       "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<build>\\d+)$"
+    },
+    {
+      "description": "bambuddy switched from X.Y.Z.B to X.Y.Z tags; default docker versioning only compares tags with the same segment count, so 1.3.x was never proposed",
+      "matchPackageNames": [
+        "ghcr.io/maziggy/bambuddy"
+      ],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:\\.(?<build>\\d+))?$"
     }
   ],
   "pre-commit": {
