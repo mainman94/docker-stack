@@ -14,10 +14,12 @@
       "pinDigests": false
     },
     {
+      "description": "Patch updates merge on green CI. strict: GitHub-native auto-merge only waits for required checks, not renovate/stability-days, so the PR must not exist before the release age has passed.",
       "matchUpdateTypes": [
         "patch"
       ],
-      "automerge": true
+      "automerge": true,
+      "internalChecksFilter": "strict"
     },
     {
       "description": "Firefly III images tag releases as version-X.Y.Z, which the default docker versioning cannot parse",
