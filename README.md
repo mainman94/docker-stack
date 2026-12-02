@@ -45,7 +45,7 @@ same file — so a hook that passes locally passes in CI.
 | pocket-id | OIDC identity provider | 30411 |
 | prowlarr | Indexer manager for Sonarr/Radarr (per-indexer query limits) | 30696 |
 | radarr | Movie collection manager | 30025 |
-| recyclarr | Sonarr/Radarr config sync (cron) | — |
+| recyclarr | Sonarr/Radarr config sync (server, daily 04:30) | — |
 | sabnzbd | Usenet downloader | 30670 |
 | seerr | Media request manager | 30671 |
 | sonarr | TV series collection manager | 30113 |
