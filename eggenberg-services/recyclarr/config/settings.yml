@@ -1,0 +1,6 @@
+# Recyclarr v9 server settings (read once at startup; restart after changes).
+server:
+  schedule:
+    # 04:30, after the Dockhand git deploy (~04:00), so a sync never runs
+    # against config that is about to change. Times use TZ from .env.
+    cron: 30 4 * * *
