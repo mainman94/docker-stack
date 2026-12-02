@@ -23,6 +23,11 @@ sonarr:
 
     quality_definition:
       type: series
+      qualities:
+        # German anime BluRays (e.g. STARS, Dragon Ball Super) are ~14 MB/min
+        # at 720p; the guide minimum of 17.1 rejected every one of them.
+        - name: Bluray-720p
+          min: 12
 
     # Three profiles, all on TRaSH's German scoring (German DL 11000 > German
     # 10000 > English-only ≤ ~3600):
