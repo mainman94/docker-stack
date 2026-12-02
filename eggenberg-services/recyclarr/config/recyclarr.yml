@@ -35,6 +35,10 @@ sonarr:
       # recyclarr tracks the rename through its cache, Sonarr keeps assignments.
       - trash_id: dca7e5e9e99c703bcbdaaa471dd40e98  # [German] HD Bluray + WEB
         name: HD-1080p (GER)
+        # Stop upgrading once a good German DL release is on disk (guide: 35000).
+        upgrade:
+          allowed: true
+          until_score: 14000
         reset_unmatched_scores:
           enabled: true
         # No `qualities` override on purpose: TRaSH merges 720p + 1080p into one
@@ -54,7 +58,7 @@ sonarr:
         upgrade:
           allowed: true
           until_quality: 720p
-          until_score: 35000
+          until_score: 14000
         min_format_score: 0
         quality_sort: top
         qualities:
@@ -75,7 +79,7 @@ sonarr:
         upgrade:
           allowed: true
           until_quality: 720p
-          until_score: 35000
+          until_score: 14000
         min_format_score: 10000
         quality_sort: top
         qualities:
@@ -97,7 +101,7 @@ sonarr:
         upgrade:
           allowed: true
           until_quality: SD
-          until_score: 35000
+          until_score: 14000
         min_format_score: 10000
         quality_sort: top
         qualities:
@@ -206,6 +210,10 @@ radarr:
     quality_profiles:
       - trash_id: 2b90e905c99490edc7c7a5787443748b  # [German] HD Bluray + WEB
         name: HD-1080p (GER)
+        # Stop upgrading once a good German DL release is on disk (guide: 35000).
+        upgrade:
+          allowed: true
+          until_score: 14000
         reset_unmatched_scores:
           enabled: true
         # German-only scores -5000 (see custom_formats), so it needs a negative
@@ -224,7 +232,7 @@ radarr:
         upgrade:
           allowed: true
           until_quality: 720p
-          until_score: 35000
+          until_score: 14000
         min_format_score: -10000
         quality_sort: top
         qualities:
@@ -243,7 +251,7 @@ radarr:
         upgrade:
           allowed: true
           until_quality: 720p
-          until_score: 35000
+          until_score: 14000
         min_format_score: 10000
         quality_sort: top
         qualities:
