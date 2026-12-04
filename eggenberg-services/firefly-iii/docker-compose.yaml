@@ -64,7 +64,7 @@ services:
       start_period: 60s
 
   importer:
-    image: fireflyiii/data-importer:version-2.3.8@sha256:11cef90fe951bc4e8a8310ca9ed2696bd51dc18098f0dc849eff2b2ed8016ea6
+    image: fireflyiii/data-importer:version-2.3.10@sha256:0910df812614744cc329934d22f9095db3d6e3a4a857133a91560bf26bfd1b55
     container_name: firefly_iii_importer
     restart: unless-stopped
     labels:
