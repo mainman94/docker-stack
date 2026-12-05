@@ -2,7 +2,7 @@ services:
   # One-time init job: clones the exercise media dataset (~140 MB) into the
   # media bind mounts. Exits after first run; re-run is a no-op if img/ is populated.
   media:
-    image: alpine/git:v2.54.1@sha256:29cff25811f790b9f72fc266bf8009a5a911714c0e03c31c47339c50909d9aef
+    image: alpine/git:v2.54.1@sha256:27279f417b0d0f6267fe22468fb12ecc2dd84783e6b44a6642d1c31f61e174b7
     container_name: opengym_media
     user: "${OPENGYM_UID}:${OPENGYM_GID}"
     volumes:
