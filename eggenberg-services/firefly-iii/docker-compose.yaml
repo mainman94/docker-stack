@@ -21,7 +21,7 @@ services:
       start_period: 30s
 
   app:
-    image: fireflyiii/core:version-6.7.16@sha256:f74358bb18f664fd6ad78bb6c3e4d5e3ae8be0787a0d45611fd7e443d5bc5386
+    image: fireflyiii/core:version-6.7.17@sha256:a779d12146e5fdbaa86e6a29aa1cec07b441252fc957c2dd18bb7be3c4b4e75d
     container_name: firefly_iii_core
     restart: unless-stopped
     labels:
