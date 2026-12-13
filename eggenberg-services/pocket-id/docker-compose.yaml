@@ -8,13 +8,13 @@ services:
       - docker-volume-backup.stop-during-backup=pocket-id
     environment:
       TZ: ${POCKET_ID_TZ}
-      PUID: ${POCKET_ID_UID}
-      PGID: ${POCKET_ID_GID}
       APP_URL: ${POCKET_ID_PUBLIC_APP_URL}
       TRUST_PROXY: ${POCKET_ID_TRUST_PROXY}
       ENCRYPTION_KEY: ${POCKET_ID_ENCRYPTION_KEY}
     volumes:
       - ${POCKET_ID_DATA_HOST_PATH}:/app/data
+      # v3: GeoLite DB + default avatars; regenerated, no backup needed
+      - pocket-id-cache:/app/cache
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
@@ -27,6 +27,9 @@ services:
       start_period: 30s
     cpus: ${POCKET_ID_CPUS}
     mem_limit: ${POCKET_ID_MEM_LIMIT}
+
+volumes:
+  pocket-id-cache:
 
 networks:
   default:
