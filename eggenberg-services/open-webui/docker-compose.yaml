@@ -11,7 +11,8 @@ services:
   # Postgres with pgvector — serves Open WebUI (chats, users, RAG, memories)
   # and LiteLLM (keys, spend).
   # Two separate databases in one cluster, created by init-db.sql.
-  # A Postgres major upgrade is its own procedure, not just a tag bump.
+  # A Postgres major upgrade is its own procedure, not just a tag bump:
+  # scripts/pg-major-upgrade.sh.
   #
   # PG18 moved its default data directory to /var/lib/postgresql/18/docker.
   # Do NOT bind-mount /var/lib/postgresql to follow that: the entrypoint's root
@@ -21,7 +22,7 @@ services:
   # Pinning PGDATA to the pre-18 path keeps the layout the other stacks use.
   # -------------------------------------------------------------------------
   open-webui-db:
-    image: pgvector/pgvector:1.0.0-pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     container_name: open-webui-db
     restart: unless-stopped
     labels:
