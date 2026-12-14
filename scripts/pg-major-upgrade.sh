@@ -3,8 +3,8 @@
 #
 #   scripts/pg-major-upgrade.sh <stack> <db-service>
 #
-# Run on the deploy host from the repo root, AFTER pulling the compose change
-# that bumps the image and while the DB container still runs the old major.
+# Run on the deploy host (from the repo root, or with STACKS_DIR set) AFTER the compose change
+# that bumps the image is in place, while the DB container still runs the old major.
 # A tag bump alone does not upgrade: the parent-mount stacks would init an
 # empty cluster in <major>/docker, the PGDATA-pinned ones refuse to start.
 #
@@ -18,7 +18,8 @@ umask 077
 usage="usage: $0 <stack> <db-service>"
 stack=${1:?$usage}
 db=${2:?$usage}
-dir=eggenberg-services/$stack
+# STACKS_DIR: where the stacks live on the host (Dockhand keeps its own copy).
+dir=${STACKS_DIR:-eggenberg-services}/$stack
 env=$dir/.env
 [[ -f $env ]] || env=$dir/.env.example
 
