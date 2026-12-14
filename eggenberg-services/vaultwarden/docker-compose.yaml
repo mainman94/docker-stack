@@ -1,7 +1,7 @@
 services:
   vaultwarden-db:
-    image: postgres:18.7-alpine3.24@sha256:ac1095d3d8f13389d89c7e136adc59e9052b550bb5be1cd5f32348e81502a35a
-    # The image entrypoint chowns only $PGDATA (18/docker), not its parents.
+    image: postgres:19.0-alpine3.24@sha256:49d9f0e13889c07cc04f112a627f3a8804eaf61a01048f646de94e54eca54a04
+    # The image entrypoint chowns only $PGDATA (<major>/docker), not its parents.
     entrypoint: ["sh", "-c", "find /var/lib/postgresql ! -user postgres -exec chown postgres:postgres {} + && exec docker-entrypoint.sh postgres"]
     container_name: vaultwarden-db
     restart: unless-stopped
@@ -14,12 +14,12 @@ services:
       POSTGRES_PASSWORD: ${VAULTWARDEN_POSTGRES_PASSWORD}
       TZ: ${VAULTWARDEN_TZ}
     volumes:
-      # PG18 stores its cluster in $PGDATA=/var/lib/postgresql/18/docker and
+      # PG18+ stores its cluster in $PGDATA=/var/lib/postgresql/<major>/docker and
       # declares VOLUME /var/lib/postgresql. Mount the parent, as upstream
-      # recommends: the cluster then lives in <postgres-data>/18/docker, where
+      # recommends: the cluster then lives in <postgres-data>/<major>/docker, where
       # it already is, and pg_upgrade --link works without crossing a mount
       # boundary. Do not pin PGDATA at /var/lib/postgresql/data — the mount
-      # there is unused, and 18's entrypoint aborts on it.
+      # there is unused, and the 18+ entrypoint aborts on it.
       - ${VAULTWARDEN_POSTGRES_DATA_HOST_PATH}:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
