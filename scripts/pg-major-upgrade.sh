@@ -12,6 +12,8 @@
 # Rollback: revert the image tag, `docker compose rm -sf <db>`, empty <path>,
 # move the contents of <path>.pg<old> back into it, start the stack.
 set -euo pipefail
+# The dump holds every row and the password hashes: owner-only.
+umask 077
 
 usage="usage: $0 <stack> <db-service>"
 stack=${1:?$usage}
