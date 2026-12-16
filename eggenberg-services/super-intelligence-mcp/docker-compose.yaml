@@ -3,7 +3,7 @@
 # with bearer-token auth (see .env.example / secrets/tokens.yaml.example).
 services:
   super-intelligence-mcp:
-    image: ${SUPER_INTELLIGENCE_MCP_IMAGE:-ghcr.io/mainman94/super-intelligence-mcp:0.6.24@sha256:e7c040774f39638ea603f6893f6fe82b7d23c32b72ef54ec7bc6bfef274ce38b}
+    image: ${SUPER_INTELLIGENCE_MCP_IMAGE:-ghcr.io/mainman94/super-intelligence-mcp:0.6.25@sha256:70781738a1d936e43d6ee6ddb29873014061790045477d19872a7b468c84d32b}
     container_name: super-intelligence-mcp
     restart: unless-stopped
     labels:
