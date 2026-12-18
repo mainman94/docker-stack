@@ -44,8 +44,8 @@ sonarr:
         upgrade:
           allowed: true
           until_score: 14000
-        # German-only scores -5000 (see custom_formats), so it needs a negative
-        # minimum to still be grabbed; -35000 penalties stay below it.
+        # German-only scores +4000 (see custom_formats); -35000 penalties stay below
+        # the negative minimum.
         min_format_score: -10000
         reset_unmatched_scores:
           enabled: true
@@ -166,11 +166,11 @@ sonarr:
           - name: HD-720p (GER only)
 
       # Language tiers, same as Radarr (see the comments there):
-      # German DL > English-only > German-only in HD-1080p/720p (GER).
+      # German DL > German-only > English-only in HD-1080p/720p (GER).
       # GER only / SD (GER only) keep the default German score.
       - trash_ids:
           - 8a9fcdbb445f2add0505926df3bb7b8a  # German
-        score: -5000
+        score: 4000
         assign_scores_to:
           - name: HD-1080p (GER)
           - name: HD-720p (GER)
@@ -260,8 +260,8 @@ radarr:
           until_score: 14000
         reset_unmatched_scores:
           enabled: true
-        # German-only scores -5000 (see custom_formats), so it needs a negative
-        # minimum to still be grabbed; -35000 penalties stay below it.
+        # German-only scores +4000 (see custom_formats); -35000 penalties stay below
+        # the negative minimum.
         min_format_score: -10000
         # No `qualities` override on purpose: TRaSH merges 720p + 1080p into one
         # group so the language score decides, and 1080p wins only among equal
@@ -347,12 +347,13 @@ radarr:
           - name: HD-720p (GER)
           - name: HD-720p (GER only)
 
-      # Language tiers (GER + 720p GER): German DL > English-only > German-only.
-      # German-only at -5000 tops out around -1400, below any English release.
+      # Language tiers (GER + 720p GER): German DL > German-only > English-only.
+      # German-only at +4000 sits above any English-only release (max ~3600), so RSS
+      # never swaps a German file for English; DL (11000+) still beats it.
       # GER only keeps TRaSH's default German score (German is mandatory there).
       - trash_ids:
           - 86bc3115eb4e9873ac96904a4a68e19e  # German
-        score: -5000
+        score: 4000
         assign_scores_to:
           - name: HD-1080p (GER)
           - name: HD-720p (GER)
