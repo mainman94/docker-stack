@@ -81,6 +81,16 @@ services:
       PAPERLESS_ADMIN_PASSWORD: ${PAPERLESS_ADMIN_PASSWORD}
       PAPERLESS_ADMIN_MAIL: ${PAPERLESS_ADMIN_MAIL}
 
+      # SSO via Pocket ID (django-allauth). provider_id must match the callback
+      # URL in homelab terraform/pocket-id: /accounts/oidc/pocketid/login/callback/
+      PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
+      PAPERLESS_SOCIALACCOUNT_PROVIDERS: '{"openid_connect":{"OAUTH_PKCE_ENABLED":true,"APPS":[{"provider_id":"pocketid","name":"Pocket ID","client_id":"${PAPERLESS_OIDC_CLIENT_ID}","secret":"${PAPERLESS_OIDC_CLIENT_SECRET}","settings":{"server_url":"${PAPERLESS_OIDC_ISSUER_URL}"}}]}}'
+      # SSO logs in only to existing accounts linked under My Profile; no self-signup.
+      PAPERLESS_SOCIALACCOUNT_ALLOW_SIGNUPS: false
+      # Keep both false until the admin account is linked to Pocket ID.
+      PAPERLESS_REDIRECT_LOGIN_TO_SSO: ${PAPERLESS_REDIRECT_LOGIN_TO_SSO:-false}
+      PAPERLESS_DISABLE_REGULAR_LOGIN: ${PAPERLESS_DISABLE_REGULAR_LOGIN:-false}
+
       PAPERLESS_REDIS: redis://paperless-redis:6379
       PAPERLESS_DBHOST: paperless-db
       PAPERLESS_DBNAME: ${PAPERLESS_POSTGRES_DATABASE}
