@@ -71,6 +71,10 @@ services:
       - docker-volume-backup.stop-during-backup=paperless
     environment:
       TZ: ${PAPERLESS_TZ}
+      # Paperless and Celery default to UTC unless told otherwise; with TZ set
+      # to local time, scheduled tasks (mail fetch, classifier, workflows) were
+      # revoked as "expired before execution".
+      PAPERLESS_TIME_ZONE: ${PAPERLESS_TZ}
       USERMAP_UID: ${PAPERLESS_USERMAP_UID}
       USERMAP_GID: ${PAPERLESS_USERMAP_GID}
 
@@ -108,7 +112,7 @@ services:
       PAPERLESS_TASK_WORKERS: 1
       PAPERLESS_THREADS_PER_WORKER: 1
       PAPERLESS_WEBSERVER_WORKERS: 1
-      PAPERLESS_ENABLE_DOCUMENT_MATCHING: false
+      PAPERLESS_ENABLE_DOCUMENT_MATCHING: ${PAPERLESS_ENABLE_DOCUMENT_MATCHING:-true}
       PAPERLESS_CONSUMER_ENABLE_BARCODES: false
     volumes:
       - ${PAPERLESS_DATA_HOST_PATH}:/usr/src/paperless/data
