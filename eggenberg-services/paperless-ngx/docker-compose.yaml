@@ -81,6 +81,16 @@ services:
       PAPERLESS_ADMIN_PASSWORD: ${PAPERLESS_ADMIN_PASSWORD}
       PAPERLESS_ADMIN_MAIL: ${PAPERLESS_ADMIN_MAIL}
 
+      # SMTP for password reset and workflow email actions.
+      PAPERLESS_EMAIL_HOST: ${PAPERLESS_EMAIL_HOST:-}
+      # Paperless parses the port as int: an empty value would crash startup.
+      PAPERLESS_EMAIL_PORT: ${PAPERLESS_EMAIL_PORT:-587}
+      PAPERLESS_EMAIL_HOST_USER: ${PAPERLESS_EMAIL_HOST_USER:-}
+      PAPERLESS_EMAIL_HOST_PASSWORD: ${PAPERLESS_EMAIL_HOST_PASSWORD:-}
+      PAPERLESS_EMAIL_FROM: ${PAPERLESS_EMAIL_FROM:-}
+      PAPERLESS_EMAIL_USE_TLS: ${PAPERLESS_EMAIL_USE_TLS:-true}
+      PAPERLESS_EMAIL_USE_SSL: ${PAPERLESS_EMAIL_USE_SSL:-false}
+
       # SSO via Pocket ID (django-allauth). provider_id must match the callback
       # URL in homelab terraform/pocket-id: /accounts/oidc/pocketid/login/callback/
       PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
