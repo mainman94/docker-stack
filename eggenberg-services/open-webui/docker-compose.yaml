@@ -212,7 +212,7 @@ services:
   # this repo pins everything. Switch if disk matters more than pinning.
   # -------------------------------------------------------------------------
   open-webui-terminal:
-    image: ghcr.io/open-webui/open-terminal:0.19.4@sha256:348666ae902584b3945156006965034d5e9007548d9f252a53c587c0a316457b
+    image: ghcr.io/open-webui/open-terminal:0.19.5@sha256:43bb2250af7aaab15461a22c0533a7174b05598ae2510fc48795cb3f211b5ee7
     container_name: open-webui-terminal
     restart: unless-stopped
     labels:
