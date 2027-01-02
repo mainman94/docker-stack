@@ -58,6 +58,11 @@ trailing comment. A moving tag can be repointed at new code without the pin
 changing; Renovate keeps the digests current
 (`helpers:pinGitHubActionDigests`). Do not "tidy" a pin back to `@v7`. The one exception is `jdx/mise-action`, which stays on the floating `@v5` tag (Renovate `pinDigests: false`, zizmor `ref-pin`) because a digest pin there opened a PR for every patch release.
 
+Hook repos in `.pre-commit-config.yaml` follow the same rule: `rev:` is a
+commit SHA with a `# frozen: <tag>` comment. Renovate reads that comment to
+update both, but it cannot convert a plain tag, so freeze a new hook yourself
+(`prek update --freeze`).
+
 Skipping a hook needs a reason in the commit message. Do not add `--no-verify`
 to a script.
 
